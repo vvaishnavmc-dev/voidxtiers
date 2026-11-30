@@ -26,7 +26,6 @@ svg{display:block;flex:none}
 .hd nav{display:flex;align-items:center;gap:.4rem}
 .hd nav>a,.hd nav button{display:flex;align-items:center;gap:.55rem;background:none;border:0;color:#c3cce2;font:600 1.1rem Inter;padding:.5rem .9rem;border-radius:.7rem;white-space:nowrap}
 .hd nav>a:hover,.hd nav button:hover{color:#fff}
-.hd nav .mute{color:#3b4766}
 .hd nav .on{color:#fff}
 .dd{position:relative}
 #ddm{display:none;position:absolute;top:calc(100% + .5rem);left:0;min-width:210px;background:#141c30;border:1px solid #222d47;border-radius:.9rem;padding:.4rem;box-shadow:0 20px 40px rgba(0,0,0,.5)}
@@ -139,7 +138,7 @@ footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
 <header class="hd">
   <a class="logo" href="#overall"><img src="logo.png" alt="" onerror="this.remove()">VOIDX TIERS</a>
   <nav>
-    <a class="mute" id="home" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10l8-7 8 7v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 21v-7h6v7"/></svg>Home</a>
+    <a id="home" href="#overall"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10l8-7 8 7v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 21v-7h6v7"/></svg>Home</a>
     <a id="n1" href="#overall"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 15v3M8 21h8M10 18h4"/></svg>Rankings</a>
     <div class="dd"><button id="ddb" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 014 4v3a3 3 0 01-5.2 2L15 15H9l-1.800 2A3 3 0 012 15v-3a4 4 0 014-4z"/><path d="M7 11v3M5.500 12.500h3M16 11.500h.01M18 13.500h.01"/></svg>Discords<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="ddm"></div></div>
     <a id="n2" href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>Admin</a>
@@ -159,6 +158,8 @@ const SITE={
   discords:[["Void X Tiers","https://discord.gg/deDzj5tFTQ"],["Void X Mafia","https://discord.gg/eTzTes4mCD"]]
 };
 const OWNER="voidxmafia@gmail.com";
+/* Demo mode admin password (only used before Firebase is connected). Change it here: */
+const DEMO_PASS="voidxmafia@2026";
 /* Paste your Firebase config here (see the guide). Leave apiKey empty for demo mode. */
 const CFG={apiKey:"",authDomain:"",projectId:"",appId:""};
 /* ====== DATA ====== */
@@ -211,7 +212,6 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 /* ====== STORAGE (Firebase or demo) ====== */
 async function boot(){
-  $("#home").href=SITE.home;
   $("#ddm").innerHTML=SITE.discords.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7289ff"><path d="M20 5a17 17 0 00-4.200-1.300l-.5 1a15.700 15.700 0 00-4.600 0l-.5-1A17 17 0 006 5C3.300 9 2.600 12.900 3 16.800A17 17 0 008.200 19.400l1.100-1.800a11 11 0 01-1.700-.8l.4-.3a12 12 0 0010 0l.4.3c-.5.300-1.100.600-1.700.8l1.100 1.800A17 17 0 0021 16.800c.5-4.600-.8-8.500-1-11.800zM9.500 14.500c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700zm5 0c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700z"/></svg>${esc(d[0])}</a>`).join("");
   render();
   if(CFG.apiKey){
@@ -288,7 +288,7 @@ function rankView(){
   const body=!loaded?'<div class="head"><div>#</div></div>'+'<div class="sk"></div>'.repeat(7)
    :mode==="overall"?(()=>{const a=overall();return `<div class="head"><div>#</div><div>PLAYER</div><div>REGION</div><div>TIERS</div></div>${a.length?a.map(row).join(""):'<div class="empty">No players found.</div>'}`})()
    :modeCols();
-  return `${CFG.apiKey?"":'<div class="demo" style="margin-top:1rem">Demo mode: data is saved only in this browser. Connect Firebase to share rankings with everyone (see guide). Demo admin password: <b>admin</b></div>'}
+  return `${CFG.apiKey?"":`<div class="demo" style="margin-top:1rem">Demo mode: data is saved only in this browser. Connect Firebase to share rankings with everyone (see guide).</div>`}
   ${note?`<div class="demo" style="margin-top:1rem">${esc(note)}</div>`:""}
   <div class="tabs">${MODES.map(m=>`<button class="tab ${m[0]===mode?"on":""}" data-act="mode" data-k="${m[0]}">${svg(m[0],32)}<span class="tl">${m[1]}</span></button>`).join("")}</div>
   <div class="panel"><div class="ibar"><button class="ib" data-act="info"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 11v6M12 7.500v.1" stroke="#151d31" stroke-width="2.400" stroke-linecap="round"/></svg>Information</button>
@@ -319,7 +319,7 @@ function usersCard(){
 function adminView(){
   const wrap=h=>`<div style="margin-top:2rem">${h}</div>`;
   if(!user)return wrap(`<div class="card" style="max-width:420px;margin:0 auto;text-align:center"><h2>Admin login</h2><div class="sub">Only the owner and admins can edit rankings.</div><div class="fm">
-  ${CFG.apiKey?`<button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>`:`<div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn" data-act="login">Log in</button><small style="color:#8d98b3">Demo mode password: admin</small>`}
+  ${CFG.apiKey?`<button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>`:`<div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn" data-act="login">Log in</button>`}
   <div class="msg" id="ms"></div></div></div>`);
   if(!can())return wrap(`<div class="card" style="max-width:480px;margin:0 auto;text-align:center"><h2>No admin access yet</h2><div class="sub"><b>${esc(user.email)}</b> is registered. Ask the owner (${esc(OWNER)}) to give you the admin role, then log in again.</div><button class="btn g" data-act="logout">Log out</button></div>`);
   return wrap(`<div class="card"><h2>Add or edit player</h2><div class="sub">Signed in as <b>${esc(user.email)}</b> <span class="rb ${role}">${role.toUpperCase()}</span></div><div class="fm">
@@ -359,7 +359,7 @@ document.addEventListener("click",async e=>{
     catch(x){ms(x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"Login cancelled.":"Google login failed: "+(x.code||x.message))}
   }
   else if(a==="login"){
-    if($("#pw").value==="admin"){user={email:OWNER};role="owner";await loadUsers();render()}else ms("Wrong password.");
+    if($("#pw").value===DEMO_PASS){user={email:OWNER};role="owner";await loadUsers();render()}else ms("Wrong password.");
   }
   else if(a==="logout"){if(F)await F.U.signOut(F.au);user=null;role="user";render()}
   else if(a==="role"){
