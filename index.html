@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOIDX TIERS - Rankings</title>
+<meta name="description" content="Void X Tiers: the official PvP tier list and rankings of the voidxmafia community.">
+<meta property="og:title" content="VOIDX TIERS - Rankings">
+<meta property="og:description" content="PvP tier list and rankings of the voidxmafia community.">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--card:#0b1222;--panel:#0d1426;--line:#151e33;--row:#0f172b;--t:#e9edf7;--m:#5b6785;--acc:#f5a623;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:500 .95rem/1.4 Inter,system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block;flex:none}
+.shell{max-width:1480px;margin:0 auto;padding:.9rem 1rem 3rem}
+/* header */
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:1.3rem;padding:.8rem 1.4rem;position:relative;z-index:20}
+.logo{display:flex;align-items:center;gap:.6rem;font:400 1.55rem Bungee,Inter,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#ffd45c,#f08a1b 55%,#b9410c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a1404);width:max-content}
+.logo img{width:38px;height:38px;border-radius:50%;filter:none}
+.hd nav{display:flex;align-items:center;gap:.4rem}
+.hd nav>a,.hd nav button{display:flex;align-items:center;gap:.55rem;background:none;border:0;color:#c3cce2;font:600 1.1rem Inter;padding:.5rem .9rem;border-radius:.7rem;white-space:nowrap}
+.hd nav>a:hover,.hd nav button:hover{color:#fff}
+.hd nav .mute{color:#3b4766}
+.hd nav .on{color:#fff}
+.dd{position:relative}
+#ddm{display:none;position:absolute;top:calc(100% + .5rem);left:0;min-width:210px;background:#141c30;border:1px solid #222d47;border-radius:.9rem;padding:.4rem;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#ddm.open{display:block}
+#ddm a{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:.6rem;font-weight:600}
+#ddm a:hover{background:#1c2640}
+.srch{justify-self:end;display:flex;align-items:center;gap:.6rem;background:#0e1628;border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem;width:min(100%,300px);color:var(--m)}
+.srch input{flex:1;background:none;border:0;outline:0;min-width:0;color:var(--t);font-size:1rem}
+.srch input::placeholder{color:#4f5b7a}
+.srch kbd{display:grid;place-items:center;width:30px;height:30px;border-radius:.6rem;background:#151e33;color:#6f7b9b;font-size:.85rem}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(10,minmax(96px,1fr));gap:.45rem;margin-top:3.2rem;overflow-x:auto;overflow-y:hidden;padding:0 .1rem}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;height:70px;background:#0a101f;border:1px solid var(--line);border-bottom:0;border-radius:1.1rem 1.1rem 0 0;color:#4a5778;font:700 .98rem Inter;position:relative;margin-bottom:-1px}
+.tab svg{opacity:.85}
+.tab:hover{color:#8c98b6}
+.tab.on{background:var(--panel);color:#fff;z-index:2}
+.tab.on svg{opacity:1}
+.tab.on .tl{border-bottom:2px solid #fff;padding:0 .2rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:0 0 1.3rem 1.3rem;padding:1.4rem 1.2rem 1.6rem;min-height:420px;position:relative}
+.ibar{display:flex;justify-content:flex-end;align-items:center;gap:1rem;margin-bottom:1.4rem;padding-right:.4rem}
+.ib{display:flex;align-items:center;gap:.6rem;background:#151d31;border:0;border-radius:.8rem;padding:.7rem 1.1rem;font:700 .98rem Inter}
+.ib:hover{background:#1b2540}
+.sv{display:flex;align-items:center;gap:.6rem}
+.sv img{width:50px;height:36px;object-fit:contain}
+.sv small{display:block;font:800 .68rem Inter;letter-spacing:.06em;color:#aab3c9}
+.sip{display:flex;align-items:center;gap:.5rem;background:#141c30;border-radius:.6rem;padding:.25rem .7rem;font-weight:800;cursor:pointer;color:#fff}
+.sip svg{color:#4c5878}
+.dcb{display:grid;place-items:center;width:34px;height:34px;border-radius:.6rem;background:#3d5afe}
+.demo{background:#2c2308;border:1px solid #6b5412;color:#ffd98a;padding:.6rem 1rem;border-radius:.7rem;margin-bottom:1rem;font-size:.85rem}
+/* overall list */
+.head,.row{display:grid;grid-template-columns:190px minmax(0,1fr) 110px 450px;align-items:center}
+.head{padding:0 .5rem;margin-bottom:.8rem;color:#2d3857;font-size:.82rem;font-weight:800;letter-spacing:.16em}
+.head div:nth-child(3),.head div:nth-child(4){text-align:center}
+.head div:nth-child(2){padding-left:.4rem}
+.row{background:var(--row);border:1px solid #131c30;border-radius:.9rem;margin-bottom:.7rem;height:80px;cursor:pointer;overflow:hidden;transition:background .15s}
+.row:hover{background:#151f38}
+.rk{display:flex;align-items:center;gap:.6rem;height:100%;padding-left:1.1rem}
+.rk i{font:italic 800 2.1rem Inter;min-width:3rem;color:#cdd5e8}
+.rk img{height:68px;width:auto;margin-top:.5rem;image-rendering:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.rk.b1,.rk.b2,.rk.b3{padding-left:.9rem;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);width:182px}
+.rk.b1{background:linear-gradient(100deg,#d9a21b,#f2c540)}.rk.b2{background:linear-gradient(100deg,#7d889c,#aeb9ca)}.rk.b3{background:linear-gradient(100deg,#a65d24,#d1853f)}
+.rk.b1 i,.rk.b2 i,.rk.b3 i{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.nm{min-width:0;padding-left:.2rem}
+.nm b{display:block;font:800 1.55rem/1.15 Inter;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:flex;align-items:center;gap:.4rem;color:#8d98b3;font-size:.95rem;font-weight:500;margin-top:.1rem}
+.nm small u{text-decoration:none;color:#47526f}
+.rg{height:100%;display:grid;place-items:center;background:#0b1121}
+.rg span{display:grid;place-items:center;min-width:58px;height:48px;padding:0 .8rem;border-radius:.7rem;font:800 1.35rem Inter;background:var(--bg);color:var(--c)}
+.tr{display:grid;grid-template-columns:repeat(9,1fr);gap:.1rem;padding:0 .8rem 0 1rem}
+.ts{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.ci{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#080d1a;border:1px solid #131c30}
+.ci.o{background:none;border:1.5px dashed #26314c}
+.lb{font:800 .78rem Inter;font-style:normal;line-height:1;padding:.18rem .35rem;border-radius:.45rem;color:var(--c)}
+.lb.lt{opacity:.8}
+.lb.o{background:#0f1730;color:#47526f;opacity:1;padding:.18rem .75rem}
+.t1{--c:#f5c542}.t2{--c:#dbe2f2}.t3{--c:#d08c54}.t4{--c:#8793b3}.t5{--c:#6b7696}
+.sk{height:80px;border-radius:.9rem;margin-bottom:.7rem;background:linear-gradient(90deg,#0f1730,#151f3a,#0f1730);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+/* tier columns */
+.cols5{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:.9rem;overflow-x:auto;padding-bottom:1rem}
+.th{display:flex;align-items:center;justify-content:center;gap:.7rem;height:66px;border-radius:.9rem .9rem 0 0;font:800 1.7rem Inter}
+.c1 .th{background:#3b3014;color:#f2b933}.c2 .th{background:#272d40;color:#a9b2c8}.c3 .th{background:#392519;color:#d38c4c}.c4 .th,.c5 .th{background:#111829;color:#a1abc2}
+.pm{display:flex;align-items:center;gap:.8rem;height:42px;padding:0 .9rem 0 .7rem;margin-top:.22rem;background:#19223a;border-left:3px solid var(--rc,#444);font-weight:600;font-size:1.02rem;cursor:pointer}
+.pm:hover{background:#212c4a}
+.pm img{width:28px;height:28px;border-radius:.2rem;image-rendering:pixelated}
+.pm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm svg{color:#6f8fc2}
+.pm .l{color:#3d4b6b}
+.empty{text-align:center;color:var(--m);padding:3rem 1rem;border:1px dashed var(--line);border-radius:1rem}
+/* buttons, modal, admin */
+.btn{display:inline-block;background:var(--acc);color:#1a1100;border:0;padding:.6rem 1.2rem;border-radius:.7rem;font-weight:800}
+.btn.g{background:#151d31;border:1px solid var(--line);color:var(--t)}
+.btn.d{background:#33121a;border:1px solid #6e1f2e;color:#ff8c9b}
+.md{position:fixed;inset:0;background:rgba(3,6,14,.78);display:grid;place-items:center;z-index:50;padding:1rem}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.6rem;width:min(520px,100%);max-height:90vh;overflow:auto;text-align:center}
+.mc img.big{height:120px;margin-bottom:.4rem}
+.mc h3{font-size:1.6rem}
+.mc .tr{margin:1rem 0;padding:0}
+.mc .st{display:flex;justify-content:center;gap:2rem;margin:.8rem 0}
+.mc .st b{display:block;font-size:1.4rem}
+.mc .st small,.mc p{color:#8d98b3}
+.mc p{margin:.4rem 0;font-size:.85rem}
+.fm{display:grid;gap:.8rem}
+.fm input,.fm select{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem;width:100%;outline:0}
+.fm input:focus,.fm select:focus{border-color:var(--acc)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem}
+.fm label{font-size:.78rem;color:#8d98b3;display:block;margin-bottom:.2rem}
+.card{background:var(--row);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;margin-bottom:1.2rem}
+.card h2{font-size:1.15rem;margin-bottom:.4rem}
+.card .sub{color:#8d98b3;font-size:.85rem;margin-bottom:1rem}
+.al{display:flex;align-items:center;gap:.8rem;padding:.65rem .4rem;border-top:1px solid var(--line)}
+.al.click{cursor:pointer;border-radius:.6rem}
+.al.click:hover{background:#151f38}
+.al .nmx{flex:1;min-width:0}
+.al .nmx b{display:block}
+.al .nmx small{color:#8d98b3}
+.al img.pf{width:38px;height:38px;border-radius:50%;background:#151d31;object-fit:cover}
+.al img.sk2{width:34px;height:34px;border-radius:.4rem;image-rendering:pixelated}
+.rb{font:800 .68rem Inter;padding:.15rem .6rem;border-radius:999px;letter-spacing:.06em}
+.rb.owner{background:#3a2b07;color:#ffc94a}.rb.admin{background:#0c2e22;color:#4be3a0}.rb.user{background:#151d31;color:#8d98b3}
+.msg{color:#ff8c9b;font-size:.85rem;min-height:1.2rem}
+.ok{color:#7dffb0}
+footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
+@media (max-width:900px){.hd{grid-template-columns:1fr;justify-items:center}.srch{justify-self:center;width:100%}.hd nav{flex-wrap:wrap;justify-content:center}.tabs{margin-top:1.5rem}
+ .head{display:none}.row{grid-template-columns:1fr 70px;height:auto;padding-bottom:.6rem}.rk{grid-column:1/-1;height:70px}.row .nm{grid-column:1}.row .rg{height:auto;background:none;grid-column:2}.row .tr{grid-column:1/-1;padding:.5rem}.rk.b1,.rk.b2,.rk.b3{width:100%;clip-path:none}.ibar{flex-wrap:wrap;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hd">
+  <a class="logo" href="#overall"><img src="logo.png" alt="" onerror="this.remove()">VOIDX TIERS</a>
+  <nav>
+    <a class="mute" id="home" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10l8-7 8 7v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 21v-7h6v7"/></svg>Home</a>
+    <a id="n1" href="#overall"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 15v3M8 21h8M10 18h4"/></svg>Rankings</a>
+    <div class="dd"><button id="ddb" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 014 4v3a3 3 0 01-5.2 2L15 15H9l-1.800 2A3 3 0 012 15v-3a4 4 0 014-4z"/><path d="M7 11v3M5.500 12.500h3M16 11.500h.01M18 13.500h.01"/></svg>Discords<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="ddm"></div></div>
+    <a id="n2" href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>Admin</a>
+  </nav>
+  <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500"/></svg><input id="q" placeholder="Search player..." autocomplete="off"><kbd>/</kbd></div>
+</header>
+<div id="app"></div>
+</div>
+<footer>&copy; 2026 VOIDX TIERS. Not affiliated with Mojang or Discord.</footer>
+
+<script type="module">
+/* ====== SETTINGS: edit these ====== */
+const SITE={
+  ip:"play.yourserver.com",
+  discord:"https://discord.gg/deDzj5tFTQ",
+  home:"https://vvaishnavmc-dev.github.io/voidxmafia/",
+  discords:[["Void X Tiers","https://discord.gg/deDzj5tFTQ"],["Void X Mafia","https://discord.gg/eTzTes4mCD"]]
+};
+const OWNER="voidxmafia@gmail.com";
+/* Paste your Firebase config here (see the guide). Leave apiKey empty for demo mode. */
+const CFG={apiKey:"",authDomain:"",projectId:"",appId:""};
+/* ====== DATA ====== */
+const MODES=[["overall","Overall"],["vanilla","Vanilla"],["uhc","UHC"],["pot","Pot"],["nethpot","NethPot"],["smp","SMP"],["sword","Sword"],["axe","Axe"],["mace","Mace"],["spear","Spear"]];
+const TIERS=["HT1","LT1","HT2","LT2","HT3","LT3","HT4","LT4","HT5","LT5"],PTS=[60,44,32,20,10,6,4,3,2,1];
+const REG={KL:["Kerala","#fb923c"],IN:["India","#38bdf8"],ME:["Middle East","#facc15"],EU:["Europe","#4ade80"],NA:["N. America","#f0506e"],AS:["Asia","#c084fc"],SA:["S. America","#2dd4bf"]};
+const IC={
+ overall:'<path d="M7 3h10v5a5 5 0 01-10 0z" fill="#f5a623"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" fill="none" stroke="#f5a623" stroke-width="1.8"/><rect x="11" y="13" width="2" height="4" fill="#f5a623"/><rect x="8" y="17" width="8" height="3.2" rx="1" fill="#f5a623"/>',
+ vanilla:'<path d="M12 1.5l8.800 5v11L12 22.500l-8.800-5v-11z" fill="#fff"/><path d="M12 6l5 2.900v5.800L12 17.600l-5-2.900V8.900z" fill="#a855f7"/>',
+ uhc:'<path d="M12 21s-8.500-5.400-8.500-11.200A4.700 4.700 0 0112 7.300a4.700 4.700 0 018.500 2.500C20.500 15.600 12 21 12 21z" fill="#e0455a"/><path d="M7 9.500a2.500 2.500 0 012-1.700" stroke="#ff9aa8" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+ pot:'<path d="M9 2.500h6v2.200l-1 .6v2.300l4 6.600A4.500 4.500 0 0114.200 21H9.800A4.500 4.500 0 016 14.200l4-6.600V5.300l-1-.6z" fill="#e63e6d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><rect x="8.500" y="1.500" width="7" height="2" rx=".8" fill="#fff"/>',
+ nethpot:'<path d="M3.500 10a8.500 7.500 0 0117 0v6.500a2 2 0 01-2 2h-3.200l-1-2h-4.600l-1 2H5.500a2 2 0 01-2-2z" fill="#a98bd9"/><rect x="6.500" y="10.500" width="3.600" height="3.400" rx="1" fill="#2b2250"/><rect x="13.900" y="10.500" width="3.600" height="3.400" rx="1" fill="#2b2250"/>',
+ smp:'<circle cx="12" cy="12" r="9" fill="#0d3a33" stroke="#19b58a" stroke-width="2.200"/><circle cx="12" cy="12" r="4.300" fill="#04201b" stroke="#0e8a6b" stroke-width="1.500"/>',
+ sword:'<path d="M20.500 3.500l.5 4.500-9 9-3.500-3.500 9-9z" fill="#8fd0ff"/><path d="M8.500 13.500l2 2-3 1.500L5 20l-2-2 3-2.500z" fill="#7a5530"/><path d="M6.500 14.500l3 3" stroke="#d9e4f5" stroke-width="2" stroke-linecap="round"/>',
+ axe:'<path d="M12.500 3.500l4.500.8 3.200 5.200-4.200 1-2.600 3.200-2.500-2.500z" fill="#6fb0f5"/><path d="M12 12.500L5.500 20l1.300 1.300 7.700-6.400z" fill="#9aa7c2"/>',
+ mace:'<rect x="11.500" y="2.500" width="9" height="9" rx="1.500" fill="#6e7189" transform="rotate(45 16 7)"/><path d="M13 11L4.500 19.500" stroke="#8c91aa" stroke-width="2.600" stroke-linecap="round"/><path d="M13.800 5.500l4.700 4.700" stroke="#4a4d63" stroke-width="1.500"/>',
+ spear:'<path d="M21.500 2.500l-6.500 2.200 4.300 4.300z" fill="#bba8ff"/><path d="M17 7L4 20" stroke="#a59bd8" stroke-width="1.800" stroke-linecap="round"/>'
+};
+const svg=(k,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}">${IC[k]||""}</svg>`;
+const DIA='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0b52e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l9 10-9 10L3 12z"/><path d="M8 11l4-3 4 3M8 15l4-3 4 3"/></svg>';
+const CH1='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" class="l"><path d="M6 15l6-6 6 6"/></svg>';
+const CH2='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></svg>';
+const TRO=c=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="${c}"><path d="M7 3h10v5a5 5 0 01-10 0z"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" fill="none" stroke="${c}" stroke-width="1.8"/><rect x="11" y="13" width="2" height="4"/><rect x="8" y="17" width="8" height="3.200" rx="1"/></svg>`;
+const SEED=[
+ {name:"VoidSlayer",region:"KL",tiers:{vanilla:"HT1",sword:"HT1",pot:"LT1",uhc:"HT2",mace:"LT2"}},
+ {name:"KeralaKing",region:"KL",tiers:{sword:"HT1",axe:"HT2",smp:"LT2",vanilla:"LT2"}},
+ {name:"PotMaster",region:"IN",tiers:{pot:"HT1",nethpot:"HT2",uhc:"LT3"}},
+ {name:"AxeLord",region:"ME",tiers:{axe:"HT1",sword:"LT3",mace:"HT3"}},
+ {name:"MaceGod",region:"AS",tiers:{mace:"HT1",smp:"HT3",spear:"LT1"}},
+ {name:"NethWolf",region:"EU",tiers:{nethpot:"LT1",pot:"LT2",uhc:"HT4"}}
+];
+const USEED=[{id:"d1",email:"friend.one@gmail.com",name:"Friend One",role:"user",lastLogin:Date.now()-3600e3},{id:"d2",email:"friend.two@gmail.com",name:"Friend Two",role:"admin",lastLogin:Date.now()-86400e3}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let players=[],users=[],mode="overall",q="",user=null,role="user",F=null,page="rank",open=null,info=false,note="",loaded=false;
+const pts=p=>Object.values(p.tiers||{}).reduce((a,t)=>a+(PTS[TIERS.indexOf(t)]||0),0);
+const ttl=n=>n>=400?"Combat Grandmaster":n>=250?"Combat Master":n>=100?"Combat Ace":n>=50?"Combat Specialist":n>=20?"Combat Cadet":n>=10?"Combat Novice":"Rookie";
+const GM=MODES.slice(1);
+const lab=t=>`<em class="lb t${t[2]} ${t[0]==="L"?"lt":""}">${t}</em>`;
+function slots(p){
+  const a=GM.map(m=>({k:m[0],t:(p.tiers||{})[m[0]]}));
+  a.sort((x,y)=>(x.t?TIERS.indexOf(x.t):99)-(y.t?TIERS.indexOf(y.t):99));
+  return a.map(s=>`<div class="ts" title="${esc(GM.find(m=>m[0]===s.k)[1])}"><span class="ci${s.t?"":" o"}">${s.t?svg(s.k,22):""}</span>${s.t?lab(s.t):'<em class="lb o">-</em>'}</div>`).join("");
+}
+const head=n=>`https://minotar.net/helm/${encodeURIComponent(n)}/64.png`;
+const bust=n=>`https://minotar.net/armor/bust/${encodeURIComponent(n)}/100.png`;
+const can=()=>!!user&&(role==="owner"||role==="admin");
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ====== STORAGE (Firebase or demo) ====== */
+async function boot(){
+  $("#home").href=SITE.home;
+  $("#ddm").innerHTML=SITE.discords.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7289ff"><path d="M20 5a17 17 0 00-4.200-1.300l-.5 1a15.700 15.700 0 00-4.600 0l-.5-1A17 17 0 006 5C3.300 9 2.600 12.900 3 16.800A17 17 0 008.200 19.400l1.100-1.800a11 11 0 01-1.700-.8l.4-.3a12 12 0 0010 0l.4.3c-.5.300-1.100.600-1.700.8l1.100 1.800A17 17 0 0021 16.800c.5-4.600-.8-8.500-1-11.800zM9.500 14.500c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700zm5 0c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700z"/></svg>${esc(d[0])}</a>`).join("");
+  render();
+  if(CFG.apiKey){
+    const b="https://www.gstatic.com/firebasejs/10.12.2/";
+    try{
+      const [A,S,U]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-firestore.js"),import(b+"firebase-auth.js")]);
+      const app=A.initializeApp(CFG);
+      F={S,U,db:S.getFirestore(app),au:U.getAuth(app)};
+      U.onAuthStateChanged(F.au,async u=>{user=u;role="user";users=[];if(u)await sync(u);render()});
+    }catch(e){note="Could not connect to Firebase. Check your config."}
+  }
+  await load();loaded=true;route();
+}
+async function sync(u){
+  try{
+    const S=F.S,ref=S.doc(F.db,"users",u.uid),snap=await S.getDoc(ref),now=Date.now();
+    if(!snap.exists())await S.setDoc(ref,{email:u.email,name:u.displayName||"",photo:u.photoURL||"",role:"user",created:now,lastLogin:now});
+    else await S.updateDoc(ref,{email:u.email,name:u.displayName||"",photo:u.photoURL||"",lastLogin:now});
+    role=(u.email===OWNER&&u.emailVerified)?"owner":(snap.exists()?snap.data().role:"user");
+    if(role==="owner")await loadUsers();
+  }catch(e){note="Could not read your account. Check the Firestore rules."}
+}
+async function load(){
+  try{
+    if(F){const s=await F.S.getDocs(F.S.collection(F.db,"players"));players=s.docs.map(d=>d.data())}
+    else players=lsGet("vxt")||SEED.slice();
+  }catch(e){players=[];note="Could not load players. Check Firestore rules."}
+}
+async function loadUsers(){
+  if(F){const s=await F.S.getDocs(F.S.collection(F.db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}))}
+  else users=lsGet("vxu")||USEED.slice();
+  users.sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0));
+}
+async function setRole(id,r){
+  if(F)await F.S.updateDoc(F.S.doc(F.db,"users",id),{role:r});
+  else{users=users.map(u=>u.id===id?{...u,role:r}:u);lsSet("vxu",users)}
+  await loadUsers();
+}
+async function savePlayer(p){
+  const id=p.name.toLowerCase();
+  if(F)await F.S.setDoc(F.S.doc(F.db,"players",id),p);
+  else{players=players.filter(x=>x.name.toLowerCase()!==id);players.push(p);lsSet("vxt",players)}
+  await load();
+}
+async function delPlayer(n){
+  const id=n.toLowerCase();
+  if(F)await F.S.deleteDoc(F.S.doc(F.db,"players",id));
+  else{players=players.filter(x=>x.name.toLowerCase()!==id);lsSet("vxt",players)}
+  await load();
+}
+
+/* ====== VIEWS ====== */
+function overall(){
+  const a=players.map(p=>({...p,pts:pts(p)})).filter(p=>p.pts>0).sort((x,y)=>y.pts-x.pts||x.name.localeCompare(y.name));
+  let r=0,pv=null;a.forEach((p,i)=>{if(p.pts!==pv){r=i+1;pv=p.pts}p.rank=r});
+  return q?a.filter(p=>p.name.toLowerCase().includes(q)):a;
+}
+function row(p){
+  const r=REG[p.region]||["?","#9aa3b8"];
+  return `<div class="row" data-act="open" data-n="${esc(p.name)}">
+  <div class="rk ${p.rank<4?"b"+p.rank:""}"><i>${p.rank}.</i><img src="${bust(p.name)}" alt="" loading="lazy" onerror="this.style.opacity=.3"></div>
+  <div class="nm"><b>${esc(p.name)}</b><small>${DIA}<span>${ttl(p.pts)}</span><u>(${p.pts} points)</u></small></div>
+  <div class="rg"><span style="--c:${r[1]}">${esc(p.region)}</span></div>
+  <div class="tr">${slots(p)}</div></div>`;
+}
+function modeCols(){
+  const a=players.filter(p=>(p.tiers||{})[mode]&&(!q||p.name.toLowerCase().includes(q))).map(p=>({...p,pts:pts(p)}));
+  const TC=["","#f2b933","#a9b2c8","#d38c4c"];
+  return `<div class="cols5">${[1,2,3,4,5].map(n=>{
+    const c=a.filter(p=>p.tiers[mode][2]==n).sort((x,y)=>TIERS.indexOf(x.tiers[mode])-TIERS.indexOf(y.tiers[mode])||y.pts-x.pts);
+    return `<div class="c${n}"><div class="th">${n<4?TRO(TC[n]):""}Tier ${n}</div>${c.map(p=>`<div class="pm" data-act="open" data-n="${esc(p.name)}" style="--rc:${(REG[p.region]||["","#555"])[1]}"><img src="${head(p.name)}" alt="" onerror="this.style.opacity=.3"><span>${esc(p.name)}</span>${p.tiers[mode][0]==="H"?CH2:CH1}</div>`).join("")}</div>`}).join("")}</div>`;
+}
+function rankView(){
+  const body=!loaded?'<div class="head"><div>#</div></div>'+'<div class="sk"></div>'.repeat(7)
+   :mode==="overall"?(()=>{const a=overall();return `<div class="head"><div>#</div><div>PLAYER</div><div>REGION</div><div>TIERS</div></div>${a.length?a.map(row).join(""):'<div class="empty">No players found.</div>'}`})()
+   :modeCols();
+  return `${CFG.apiKey?"":'<div class="demo" style="margin-top:1rem">Demo mode: data is saved only in this browser. Connect Firebase to share rankings with everyone (see guide). Demo admin password: <b>admin</b></div>'}
+  ${note?`<div class="demo" style="margin-top:1rem">${esc(note)}</div>`:""}
+  <div class="tabs">${MODES.map(m=>`<button class="tab ${m[0]===mode?"on":""}" data-act="mode" data-k="${m[0]}">${svg(m[0],32)}<span class="tl">${m[1]}</span></button>`).join("")}</div>
+  <div class="panel"><div class="ibar"><button class="ib" data-act="info"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 11v6M12 7.500v.1" stroke="#151d31" stroke-width="2.400" stroke-linecap="round"/></svg>Information</button>
+  <div class="sv"><img src="logo.png" alt="" onerror="this.remove()"><div><small>SERVER IP</small><div style="display:flex;gap:.5rem;align-items:center"><div class="sip" data-act="ip" title="Copy"><span>${esc(SITE.ip)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></div><a class="dcb" href="${esc(SITE.discord)}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20 5a17 17 0 00-4.200-1.300l-.5 1a15.700 15.700 0 00-4.600 0l-.5-1A17 17 0 006 5C3.300 9 2.600 12.900 3 16.800A17 17 0 008.200 19.400l1.100-1.800a11 11 0 01-1.700-.8l.4-.3a12 12 0 0010 0l.4.3c-.5.300-1.100.600-1.700.8l1.100 1.800A17 17 0 0021 16.800c.5-4.600-.8-8.500-1-11.800zM9.500 14.500c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700zm5 0c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700z"/></svg></a></div></div></div></div>
+  ${body}</div>`;
+}
+function modal(){
+  if(info)return `<div class="md" data-act="close"><div class="mc"><h3>Information</h3><p>Players are ranked by points from their tiers in every gamemode.</p>
+  <div class="tr" style="grid-template-columns:repeat(5,1fr);gap:.6rem">${TIERS.map((t,i)=>`<div class="ts">${lab(t)}<small style="color:#8d98b3">${PTS[i]} pts</small></div>`).join("")}</div>
+  <p>Titles: Combat Grandmaster 400+, Master 250+, Ace 100+, Specialist 50+, Cadet 20+, Novice 10+.</p><br><button class="btn g" data-act="close">Close</button></div></div>`;
+  if(!open)return "";
+  const p=open,n=pts(p),r=REG[p.region]||["?","#9aa3b8"],all=players.map(x=>pts(x)).sort((x,y)=>y-x),o=all.indexOf(n)+1;
+  return `<div class="md" data-act="close"><div class="mc"><img class="big" src="${bust(p.name)}" alt="" onerror="this.style.opacity=.3"><h3>${esc(p.name)}</h3>
+  <div style="color:#f0b52e;font-weight:700">${ttl(n)}</div>
+  <div class="st"><div><b>#${o}</b><small>Overall</small></div><div><b>${n}</b><small>Points</small></div><div><b style="color:${r[1]}">${esc(p.region)}</b><small>${r[0]}</small></div></div>
+  <div class="tr">${slots(p)}</div><button class="btn g" data-act="close">Close</button></div></div>`;
+}
+const G=`<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`;
+function usersCard(){
+  return `<div class="card"><h2>Logged in users (${users.length})</h2><div class="sub">Everyone who signed in with Google appears here. Click an email to give or remove the admin role.</div>
+  ${users.map(u=>{
+    const isO=u.email===OWNER,r=isO?"owner":(u.role==="admin"?"admin":"user");
+    const pf=u.photo?`<img class="pf" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<img class="pf" alt="">`;
+    return `<div class="al ${isO?"":"click"}" ${isO?"":`data-act="role" data-id="${esc(u.id)}" data-e="${esc(u.email)}" data-r="${r==="admin"?"user":"admin"}"`}>${pf}
+    <div class="nmx"><b>${esc(u.email)}</b><small>${esc(u.name||"")}${u.lastLogin?" · last login "+new Date(u.lastLogin).toLocaleDateString():""}</small></div>
+    <span class="rb ${r}">${r.toUpperCase()}</span>${isO?"":`<span style="color:#8d98b3;font-size:.8rem">${r==="admin"?"Click to remove admin":"Click to make admin"}</span>`}</div>`}).join("")||'<div class="empty">No users yet.</div>'}</div>`;
+}
+function adminView(){
+  const wrap=h=>`<div style="margin-top:2rem">${h}</div>`;
+  if(!user)return wrap(`<div class="card" style="max-width:420px;margin:0 auto;text-align:center"><h2>Admin login</h2><div class="sub">Only the owner and admins can edit rankings.</div><div class="fm">
+  ${CFG.apiKey?`<button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>`:`<div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn" data-act="login">Log in</button><small style="color:#8d98b3">Demo mode password: admin</small>`}
+  <div class="msg" id="ms"></div></div></div>`);
+  if(!can())return wrap(`<div class="card" style="max-width:480px;margin:0 auto;text-align:center"><h2>No admin access yet</h2><div class="sub"><b>${esc(user.email)}</b> is registered. Ask the owner (${esc(OWNER)}) to give you the admin role, then log in again.</div><button class="btn g" data-act="logout">Log out</button></div>`);
+  return wrap(`<div class="card"><h2>Add or edit player</h2><div class="sub">Signed in as <b>${esc(user.email)}</b> <span class="rb ${role}">${role.toUpperCase()}</span></div><div class="fm">
+  <div class="g2"><div><label>Minecraft name</label><input id="an" maxlength="16" placeholder="Steve"></div>
+  <div><label>Region</label><select id="ar">${Object.keys(REG).map(k=>`<option value="${k}">${k} - ${REG[k][0]}</option>`).join("")}</select></div></div>
+  <div class="g2">${GM.map(m=>`<div><label>${m[1]}</label><select id="t_${m[0]}"><option value="">Unranked</option>${TIERS.map(t=>`<option>${t}</option>`).join("")}</select></div>`).join("")}</div>
+  <div class="msg" id="ms"></div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" data-act="save">Save player</button><button class="btn g" data-act="clear">Clear</button><button class="btn g" data-act="logout" style="margin-left:auto">Log out</button></div></div></div>
+  ${role==="owner"?usersCard():""}
+  <div class="card"><h2>Players (${players.length})</h2>${[...players].sort((a,b)=>pts(b)-pts(a)).map(p=>`<div class="al"><img class="sk2" src="${head(p.name)}" alt=""><div class="nmx"><b>${esc(p.name)}</b><small>${esc(p.region)} · ${pts(p)} pts</small></div><button class="btn g" data-act="edit" data-n="${esc(p.name)}">Edit</button><button class="btn d" data-act="del" data-n="${esc(p.name)}">Delete</button></div>`).join("")||'<div class="empty">No players yet.</div>'}</div>`);
+}
+function render(){
+  $("#app").innerHTML=(page==="admin"?adminView():rankView())+modal();
+  $("#n1").classList.toggle("on",page!=="admin");$("#n2").classList.toggle("on",page==="admin");
+  $(".srch").style.visibility=page==="admin"?"hidden":"visible";
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h==="admin")page="admin";else{page="rank";if(MODES.some(m=>m[0]===h))mode=h}
+  open=null;info=false;render();
+}
+const ms=(t,ok)=>{const e=$("#ms");if(e){e.textContent=t;e.className="msg"+(ok?" ok":"")}};
+
+/* ====== EVENTS ====== */
+$("#ddb").addEventListener("click",e=>{e.stopPropagation();$("#ddm").classList.toggle("open")});
+document.addEventListener("click",async e=>{
+  if(!e.target.closest(".dd"))$("#ddm").classList.remove("open");
+  const el=e.target.closest("[data-act]");if(!el)return;
+  const a=el.dataset.act,n=el.dataset.n;
+  if(a==="mode"){mode=el.dataset.k;history.replaceState(null,"","#"+mode);render()}
+  else if(a==="open"){open=players.find(p=>p.name===n);render()}
+  else if(a==="info"){info=true;render()}
+  else if(a==="close"){if(e.target===el||el.tagName==="BUTTON"){open=null;info=false;render()}}
+  else if(a==="ip"){try{await navigator.clipboard.writeText(SITE.ip);const t=el.querySelector("span"),o=t.textContent;t.textContent="Copied!";setTimeout(()=>t.textContent=o,1200)}catch(x){}}
+  else if(a==="google"){
+    try{await F.U.signInWithPopup(F.au,new F.U.GoogleAuthProvider())}
+    catch(x){ms(x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"Login cancelled.":"Google login failed: "+(x.code||x.message))}
+  }
+  else if(a==="login"){
+    if($("#pw").value==="admin"){user={email:OWNER};role="owner";await loadUsers();render()}else ms("Wrong password.");
+  }
+  else if(a==="logout"){if(F)await F.U.signOut(F.au);user=null;role="user";render()}
+  else if(a==="role"){
+    const to=el.dataset.r;
+    if(confirm((to==="admin"?"Give admin role to ":"Remove admin role from ")+el.dataset.e+"?")){
+      try{await setRole(el.dataset.id,to);render()}catch(x){alert("Could not change role. Check the Firestore rules.")}
+    }
+  }
+  else if(a==="clear"){render()}
+  else if(a==="edit"){
+    const p=players.find(x=>x.name===n);if(!p)return;
+    $("#an").value=p.name;$("#ar").value=p.region;
+    GM.forEach(m=>{$("#t_"+m[0]).value=(p.tiers||{})[m[0]]||""});
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(a==="del"){if(confirm("Delete "+n+"?")){try{await delPlayer(n);render()}catch(x){alert("Delete failed. Check Firestore rules.")}}}
+  else if(a==="save"){
+    const name=$("#an").value.trim();
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(name))return ms("Name must be 3-16 letters, numbers or underscore.");
+    const tiers={};GM.forEach(m=>{const v=$("#t_"+m[0]).value;if(v)tiers[m[0]]=v});
+    try{await savePlayer({name,region:$("#ar").value,tiers});render();ms(name+" saved.",true)}
+    catch(x){ms("Save failed. Check the Firestore rules.")}
+  }
+});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();if(page==="rank")render()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&page!=="admin"){e.preventDefault();$("#q").focus()}
+  if(e.key==="Escape"&&(open||info)){open=null;info=false;render()}
+  if(e.key==="Enter"&&e.target.id==="pw")document.querySelector('[data-act="login"]').click();
+});
+addEventListener("hashchange",route);
+boot();
+</script>
+</body>
+</html>
