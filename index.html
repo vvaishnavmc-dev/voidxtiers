@@ -32,7 +32,10 @@ svg{display:block;flex:none}
 #ddm.open{display:block}
 #ddm a{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:.6rem;font-weight:600}
 #ddm a:hover{background:#1c2640}
-.srch{justify-self:end;display:flex;align-items:center;gap:.6rem;background:#0e1628;border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem;width:min(100%,300px);color:var(--m)}
+.hr{justify-self:end;display:flex;align-items:center;gap:.6rem;width:min(100%,420px);justify-content:flex-end}
+.lgb{flex:none;background:#151d31;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font:700 .95rem Inter;color:#fff;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgb:hover{background:#1b2540}
+.srch{display:flex;align-items:center;gap:.6rem;background:#0e1628;border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem;flex:1;min-width:0;color:var(--m)}
 .srch input{flex:1;background:none;border:0;outline:0;min-width:0;color:var(--t);font-size:1rem}
 .srch input::placeholder{color:#4f5b7a}
 .srch kbd{display:grid;place-items:center;width:30px;height:30px;border-radius:.6rem;background:#151e33;color:#6f7b9b;font-size:.85rem}
@@ -129,7 +132,7 @@ svg{display:block;flex:none}
 .msg{color:#ff8c9b;font-size:.85rem;min-height:1.2rem}
 .ok{color:#7dffb0}
 footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
-@media (max-width:900px){.hd{grid-template-columns:1fr;justify-items:center}.srch{justify-self:center;width:100%}.hd nav{flex-wrap:wrap;justify-content:center}.tabs{margin-top:1.5rem}
+@media (max-width:900px){.hd{grid-template-columns:1fr;justify-items:center}.hr{justify-self:center;width:100%}.hd nav{flex-wrap:wrap;justify-content:center}.tabs{margin-top:1.5rem}
  .head{display:none}.row{grid-template-columns:1fr 70px;height:auto;padding-bottom:.6rem}.rk{grid-column:1/-1;height:70px}.row .nm{grid-column:1}.row .rg{height:auto;background:none;grid-column:2}.row .tr{grid-column:1/-1;padding:.5rem}.rk.b1,.rk.b2,.rk.b3{width:100%;clip-path:none}.ibar{flex-wrap:wrap;justify-content:flex-start}}
 </style>
 </head>
@@ -143,7 +146,7 @@ footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
     <div class="dd"><button id="ddb" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 014 4v3a3 3 0 01-5.2 2L15 15H9l-1.800 2A3 3 0 012 15v-3a4 4 0 014-4z"/><path d="M7 11v3M5.500 12.500h3M16 11.500h.01M18 13.500h.01"/></svg>Discords<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="ddm"></div></div>
     <a id="n2" href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>Admin</a>
   </nav>
-  <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500"/></svg><input id="q" placeholder="Search player..." autocomplete="off"><kbd>/</kbd></div>
+  <div class="hr"><button class="lgb" id="lg" data-act="lg" type="button">Login</button><div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500"/></svg><input id="q" placeholder="Search player..." autocomplete="off"><kbd>/</kbd></div></div>
 </header>
 <div id="app"></div>
 </div>
@@ -158,8 +161,6 @@ const SITE={
   discords:[["Void X Tiers","https://discord.gg/deDzj5tFTQ"],["Void X Mafia","https://discord.gg/eTzTes4mCD"]]
 };
 const OWNER="voidxmafia@gmail.com";
-/* Demo mode admin password (only used before Firebase is connected). Change it here: */
-const DEMO_PASS="voidxmafia@2026";
 /* Paste your Firebase config here (see the guide). Leave apiKey empty for demo mode. */
 const CFG={apiKey:"",authDomain:"",projectId:"",appId:""};
 /* ====== DATA ====== */
@@ -308,18 +309,19 @@ function modal(){
 }
 const G=`<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`;
 function usersCard(){
-  return `<div class="card"><h2>Logged in users (${users.length})</h2><div class="sub">Everyone who signed in with Google appears here. Click an email to give or remove the admin role.</div>
+  return `<div class="card"><h2>Logged in users (${users.length})</h2><div class="sub">Everyone who registered with Google appears here. Click a username to make them admin. Click again to remove.</div>
   ${users.map(u=>{
     const isO=u.email===OWNER,r=isO?"owner":(u.role==="admin"?"admin":"user");
     const pf=u.photo?`<img class="pf" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<img class="pf" alt="">`;
-    return `<div class="al ${isO?"":"click"}" ${isO?"":`data-act="role" data-id="${esc(u.id)}" data-e="${esc(u.email)}" data-r="${r==="admin"?"user":"admin"}"`}>${pf}
-    <div class="nmx"><b>${esc(u.email)}</b><small>${esc(u.name||"")}${u.lastLogin?" · last login "+new Date(u.lastLogin).toLocaleDateString():""}</small></div>
+    return `<div class="al ${isO?"":"click"}" ${isO?"":`data-act="role" data-id="${esc(u.id)}" data-e="${esc(u.name||u.email)}" data-r="${r==="admin"?"user":"admin"}"`}>${pf}
+    <div class="nmx"><b>${esc(u.name||String(u.email).split("@")[0])}</b><small>${esc(u.email)}${u.lastLogin?" · last login "+new Date(u.lastLogin).toLocaleDateString():""}</small></div>
     <span class="rb ${r}">${r.toUpperCase()}</span>${isO?"":`<span style="color:#8d98b3;font-size:.8rem">${r==="admin"?"Click to remove admin":"Click to make admin"}</span>`}</div>`}).join("")||'<div class="empty">No users yet.</div>'}</div>`;
 }
 function adminView(){
   const wrap=h=>`<div style="margin-top:2rem">${h}</div>`;
   if(!user)return wrap(`<div class="card" style="max-width:420px;margin:0 auto;text-align:center"><h2>Admin login</h2><div class="sub">Only the owner and admins can edit rankings.</div><div class="fm">
-  ${CFG.apiKey?`<button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>`:`<div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn" data-act="login">Log in</button>`}
+  <button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>
+  ${CFG.apiKey?"":'<small style="color:#8d98b3">Preview mode: this signs you in as the owner on this browser only. Connect Firebase for real Google login.</small>'}
   <div class="msg" id="ms"></div></div></div>`);
   if(!can())return wrap(`<div class="card" style="max-width:480px;margin:0 auto;text-align:center"><h2>No admin access yet</h2><div class="sub"><b>${esc(user.email)}</b> is registered. Ask the owner (${esc(OWNER)}) to give you the admin role, then log in again.</div><button class="btn g" data-act="logout">Log out</button></div>`);
   return wrap(`<div class="card"><h2>Add or edit player</h2><div class="sub">Signed in as <b>${esc(user.email)}</b> <span class="rb ${role}">${role.toUpperCase()}</span></div><div class="fm">
@@ -334,12 +336,23 @@ function adminView(){
 function render(){
   $("#app").innerHTML=(page==="admin"?adminView():rankView())+modal();
   $("#n1").classList.toggle("on",page!=="admin");$("#n2").classList.toggle("on",page==="admin");
+  $("#lg").textContent=user?(user.displayName||String(user.email).split("@")[0]):"Login";
   $(".srch").style.visibility=page==="admin"?"hidden":"visible";
 }
 function route(){
   const h=location.hash.slice(1);
   if(h==="admin")page="admin";else{page="rank";if(MODES.some(m=>m[0]===h))mode=h}
   open=null;info=false;render();
+}
+async function doLogin(){
+  if(!F){
+    user={email:OWNER,displayName:"Owner (demo)"};role="owner";
+    const ex=lsGet("vxu")||USEED.slice();
+    if(!ex.some(u=>u.email===OWNER)){ex.unshift({id:"owner",email:OWNER,name:"Owner (demo)",role:"user",lastLogin:Date.now()});lsSet("vxu",ex)}
+    await loadUsers();render();return;
+  }
+  try{await F.U.signInWithPopup(F.au,new F.U.GoogleAuthProvider())}
+  catch(x){ms(x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"Login cancelled.":"Google login failed: "+(x.code||x.message))}
 }
 const ms=(t,ok)=>{const e=$("#ms");if(e){e.textContent=t;e.className="msg"+(ok?" ok":"")}};
 
@@ -354,13 +367,8 @@ document.addEventListener("click",async e=>{
   else if(a==="info"){info=true;render()}
   else if(a==="close"){if(e.target===el||el.tagName==="BUTTON"){open=null;info=false;render()}}
   else if(a==="ip"){try{await navigator.clipboard.writeText(SITE.ip);const t=el.querySelector("span"),o=t.textContent;t.textContent="Copied!";setTimeout(()=>t.textContent=o,1200)}catch(x){}}
-  else if(a==="google"){
-    try{await F.U.signInWithPopup(F.au,new F.U.GoogleAuthProvider())}
-    catch(x){ms(x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"Login cancelled.":"Google login failed: "+(x.code||x.message))}
-  }
-  else if(a==="login"){
-    if($("#pw").value===DEMO_PASS){user={email:OWNER};role="owner";await loadUsers();render()}else ms("Wrong password.");
-  }
+  else if(a==="google"){await doLogin()}
+  else if(a==="lg"){if(user)location.hash="admin";else{location.hash="admin";await doLogin()}}
   else if(a==="logout"){if(F)await F.U.signOut(F.au);user=null;role="user";render()}
   else if(a==="role"){
     const to=el.dataset.r;
@@ -388,7 +396,6 @@ $("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();if(pa
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&page!=="admin"){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&(open||info)){open=null;info=false;render()}
-  if(e.key==="Enter"&&e.target.id==="pw")document.querySelector('[data-act="login"]').click();
 });
 addEventListener("hashchange",route);
 boot();
