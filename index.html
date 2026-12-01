@@ -161,7 +161,7 @@ const SITE={
   discords:[["Void X Tiers","https://discord.gg/deDzj5tFTQ"],["Void X Mafia","https://discord.gg/eTzTes4mCD"]]
 };
 const OWNER="voidxmafia@gmail.com";
-/* Paste your Firebase config here (see the guide). Leave apiKey empty for demo mode. */
+/* Paste your Firebase config here (see the guide). Login and rankings stay off until this is filled in. */
 const CFG={apiKey:"",authDomain:"",projectId:"",appId:""};
 /* ====== DATA ====== */
 const MODES=[["overall","Overall"],["vanilla","Vanilla"],["uhc","UHC"],["pot","Pot"],["nethpot","NethPot"],["smp","SMP"],["sword","Sword"],["axe","Axe"],["mace","Mace"],["spear","Spear"]];
@@ -184,15 +184,6 @@ const DIA='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#
 const CH1='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" class="l"><path d="M6 15l6-6 6 6"/></svg>';
 const CH2='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></svg>';
 const TRO=c=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="${c}"><path d="M7 3h10v5a5 5 0 01-10 0z"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" fill="none" stroke="${c}" stroke-width="1.8"/><rect x="11" y="13" width="2" height="4"/><rect x="8" y="17" width="8" height="3.200" rx="1"/></svg>`;
-const SEED=[
- {name:"VoidSlayer",region:"KL",tiers:{vanilla:"HT1",sword:"HT1",pot:"LT1",uhc:"HT2",mace:"LT2"}},
- {name:"KeralaKing",region:"KL",tiers:{sword:"HT1",axe:"HT2",smp:"LT2",vanilla:"LT2"}},
- {name:"PotMaster",region:"IN",tiers:{pot:"HT1",nethpot:"HT2",uhc:"LT3"}},
- {name:"AxeLord",region:"ME",tiers:{axe:"HT1",sword:"LT3",mace:"HT3"}},
- {name:"MaceGod",region:"AS",tiers:{mace:"HT1",smp:"HT3",spear:"LT1"}},
- {name:"NethWolf",region:"EU",tiers:{nethpot:"LT1",pot:"LT2",uhc:"HT4"}}
-];
-const USEED=[{id:"d1",email:"friend.one@gmail.com",name:"Friend One",role:"user",lastLogin:Date.now()-3600e3},{id:"d2",email:"friend.two@gmail.com",name:"Friend Two",role:"admin",lastLogin:Date.now()-86400e3}];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let players=[],users=[],mode="overall",q="",user=null,role="user",F=null,page="rank",open=null,info=false,note="",loaded=false;
@@ -208,12 +199,11 @@ function slots(p){
 const head=n=>`https://minotar.net/helm/${encodeURIComponent(n)}/64.png`;
 const bust=n=>`https://minotar.net/armor/bust/${encodeURIComponent(n)}/100.png`;
 const can=()=>!!user&&(role==="owner"||role==="admin");
-const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-/* ====== STORAGE (Firebase or demo) ====== */
+/* ====== STORAGE (Firebase) ====== */
 async function boot(){
   $("#ddm").innerHTML=SITE.discords.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7289ff"><path d="M20 5a17 17 0 00-4.200-1.300l-.5 1a15.700 15.700 0 00-4.600 0l-.5-1A17 17 0 006 5C3.300 9 2.600 12.900 3 16.800A17 17 0 008.200 19.400l1.100-1.800a11 11 0 01-1.700-.8l.4-.3a12 12 0 0010 0l.4.3c-.5.300-1.100.600-1.700.8l1.100 1.800A17 17 0 0021 16.800c.5-4.600-.8-8.500-1-11.800zM9.500 14.500c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700zm5 0c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700z"/></svg>${esc(d[0])}</a>`).join("");
+  if(!CFG.apiKey)note="Setup needed: Firebase is not connected yet, so rankings and login are turned off.";
   render();
   if(CFG.apiKey){
     const b="https://www.gstatic.com/firebasejs/10.12.2/";
@@ -236,33 +226,19 @@ async function sync(u){
   }catch(e){note="Could not read your account. Check the Firestore rules."}
 }
 async function load(){
-  try{
-    if(F){const s=await F.S.getDocs(F.S.collection(F.db,"players"));players=s.docs.map(d=>d.data())}
-    else players=lsGet("vxt")||SEED.slice();
-  }catch(e){players=[];note="Could not load players. Check Firestore rules."}
+  if(!F){players=[];return}
+  try{const s=await F.S.getDocs(F.S.collection(F.db,"players"));players=s.docs.map(d=>d.data())}
+  catch(e){players=[];note="Could not load players. Check the Firestore rules."}
 }
 async function loadUsers(){
-  if(F){const s=await F.S.getDocs(F.S.collection(F.db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}))}
-  else users=lsGet("vxu")||USEED.slice();
+  if(!F)return;
+  const s=await F.S.getDocs(F.S.collection(F.db,"users"));
+  users=s.docs.map(d=>({id:d.id,...d.data()}));
   users.sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0));
 }
-async function setRole(id,r){
-  if(F)await F.S.updateDoc(F.S.doc(F.db,"users",id),{role:r});
-  else{users=users.map(u=>u.id===id?{...u,role:r}:u);lsSet("vxu",users)}
-  await loadUsers();
-}
-async function savePlayer(p){
-  const id=p.name.toLowerCase();
-  if(F)await F.S.setDoc(F.S.doc(F.db,"players",id),p);
-  else{players=players.filter(x=>x.name.toLowerCase()!==id);players.push(p);lsSet("vxt",players)}
-  await load();
-}
-async function delPlayer(n){
-  const id=n.toLowerCase();
-  if(F)await F.S.deleteDoc(F.S.doc(F.db,"players",id));
-  else{players=players.filter(x=>x.name.toLowerCase()!==id);lsSet("vxt",players)}
-  await load();
-}
+async function setRole(id,r){await F.S.updateDoc(F.S.doc(F.db,"users",id),{role:r});await loadUsers()}
+async function savePlayer(p){await F.S.setDoc(F.S.doc(F.db,"players",p.name.toLowerCase()),p);await load()}
+async function delPlayer(n){await F.S.deleteDoc(F.S.doc(F.db,"players",n.toLowerCase()));await load()}
 
 /* ====== VIEWS ====== */
 function overall(){
@@ -289,8 +265,7 @@ function rankView(){
   const body=!loaded?'<div class="head"><div>#</div></div>'+'<div class="sk"></div>'.repeat(7)
    :mode==="overall"?(()=>{const a=overall();return `<div class="head"><div>#</div><div>PLAYER</div><div>REGION</div><div>TIERS</div></div>${a.length?a.map(row).join(""):'<div class="empty">No players found.</div>'}`})()
    :modeCols();
-  return `${CFG.apiKey?"":`<div class="demo" style="margin-top:1rem">Demo mode: data is saved only in this browser. Connect Firebase to share rankings with everyone (see guide).</div>`}
-  ${note?`<div class="demo" style="margin-top:1rem">${esc(note)}</div>`:""}
+  return `${note?`<div class="demo" style="margin-top:1rem">${esc(note)}</div>`:""}
   <div class="tabs">${MODES.map(m=>`<button class="tab ${m[0]===mode?"on":""}" data-act="mode" data-k="${m[0]}">${svg(m[0],32)}<span class="tl">${m[1]}</span></button>`).join("")}</div>
   <div class="panel"><div class="ibar"><button class="ib" data-act="info"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 11v6M12 7.500v.1" stroke="#151d31" stroke-width="2.400" stroke-linecap="round"/></svg>Information</button>
   <div class="sv"><img src="logo.png" alt="" onerror="this.remove()"><div><small>SERVER IP</small><div style="display:flex;gap:.5rem;align-items:center"><div class="sip" data-act="ip" title="Copy"><span>${esc(SITE.ip)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></div><a class="dcb" href="${esc(SITE.discord)}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20 5a17 17 0 00-4.200-1.300l-.5 1a15.700 15.700 0 00-4.600 0l-.5-1A17 17 0 006 5C3.300 9 2.600 12.900 3 16.800A17 17 0 008.200 19.400l1.100-1.800a11 11 0 01-1.700-.8l.4-.3a12 12 0 0010 0l.4.3c-.5.300-1.100.600-1.700.8l1.100 1.800A17 17 0 0021 16.800c.5-4.600-.8-8.500-1-11.800zM9.500 14.500c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700zm5 0c-.8 0-1.500-.8-1.500-1.700s.7-1.700 1.500-1.700 1.500.8 1.500 1.700-.7 1.700-1.500 1.700z"/></svg></a></div></div></div></div>
@@ -319,9 +294,8 @@ function usersCard(){
 }
 function adminView(){
   const wrap=h=>`<div style="margin-top:2rem">${h}</div>`;
-  if(!user)return wrap(`<div class="card" style="max-width:420px;margin:0 auto;text-align:center"><h2>Admin login</h2><div class="sub">Only the owner and admins can edit rankings.</div><div class="fm">
-  <button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>
-  ${CFG.apiKey?"":'<small style="color:#8d98b3">Preview mode: this signs you in as the owner on this browser only. Connect Firebase for real Google login.</small>'}
+  if(!user)return wrap(`<div class="card" style="max-width:420px;margin:0 auto;text-align:center"><h2>Admin login</h2><div class="sub">Sign in with Google. Only the owner and approved admins can edit rankings.</div><div class="fm">
+  ${F?`<button class="btn" data-act="google" style="background:#fff;color:#222;display:flex;align-items:center;justify-content:center;gap:.7rem">${G}Sign in with Google</button>`:'<div class="msg">Firebase is not connected yet, so login is turned off.</div>'}
   <div class="msg" id="ms"></div></div></div>`);
   if(!can())return wrap(`<div class="card" style="max-width:480px;margin:0 auto;text-align:center"><h2>No admin access yet</h2><div class="sub"><b>${esc(user.email)}</b> is registered. Ask the owner (${esc(OWNER)}) to give you the admin role, then log in again.</div><button class="btn g" data-act="logout">Log out</button></div>`);
   return wrap(`<div class="card"><h2>Add or edit player</h2><div class="sub">Signed in as <b>${esc(user.email)}</b> <span class="rb ${role}">${role.toUpperCase()}</span></div><div class="fm">
@@ -345,14 +319,9 @@ function route(){
   open=null;info=false;render();
 }
 async function doLogin(){
-  if(!F){
-    user={email:OWNER,displayName:"Owner (demo)"};role="owner";
-    const ex=lsGet("vxu")||USEED.slice();
-    if(!ex.some(u=>u.email===OWNER)){ex.unshift({id:"owner",email:OWNER,name:"Owner (demo)",role:"user",lastLogin:Date.now()});lsSet("vxu",ex)}
-    await loadUsers();render();return;
-  }
+  if(!F){note="Setup needed: Firebase is not connected yet, so login is turned off.";render();return}
   try{await F.U.signInWithPopup(F.au,new F.U.GoogleAuthProvider())}
-  catch(x){ms(x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"Login cancelled.":"Google login failed: "+(x.code||x.message))}
+  catch(x){note=x.code==="auth/unauthorized-domain"?"Add this website to Firebase Authorized domains.":x.code==="auth/popup-closed-by-user"?"":"Google login failed: "+(x.code||x.message);ms(note);render()}
 }
 const ms=(t,ok)=>{const e=$("#ms");if(e){e.textContent=t;e.className="msg"+(ok?" ok":"")}};
 
@@ -368,8 +337,8 @@ document.addEventListener("click",async e=>{
   else if(a==="close"){if(e.target===el||el.tagName==="BUTTON"){open=null;info=false;render()}}
   else if(a==="ip"){try{await navigator.clipboard.writeText(SITE.ip);const t=el.querySelector("span"),o=t.textContent;t.textContent="Copied!";setTimeout(()=>t.textContent=o,1200)}catch(x){}}
   else if(a==="google"){await doLogin()}
-  else if(a==="lg"){if(user)location.hash="admin";else{location.hash="admin";await doLogin()}}
-  else if(a==="logout"){if(F)await F.U.signOut(F.au);user=null;role="user";render()}
+  else if(a==="lg"){if(user)location.hash="admin";else await doLogin()}
+  else if(a==="logout"){if(F)await F.U.signOut(F.au);user=null;role="user";users=[];render()}
   else if(a==="role"){
     const to=el.dataset.r;
     if(confirm((to==="admin"?"Give admin role to ":"Remove admin role from ")+el.dataset.e+"?")){
