@@ -132,8 +132,43 @@ svg{display:block;flex:none}
 .msg{color:#ff8c9b;font-size:.85rem;min-height:1.2rem}
 .ok{color:#7dffb0}
 footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
-@media (max-width:900px){.hd{grid-template-columns:1fr;justify-items:center}.hr{justify-self:center;width:100%}.hd nav{flex-wrap:wrap;justify-content:center}.tabs{margin-top:1.5rem}
- .head{display:none}.row{grid-template-columns:1fr 70px;height:auto;padding-bottom:.6rem}.rk{grid-column:1/-1;height:70px}.row .nm{grid-column:1}.row .rg{height:auto;background:none;grid-column:2}.row .tr{grid-column:1/-1;padding:.5rem}.rk.b1,.rk.b2,.rk.b3{width:100%;clip-path:none}.ibar{flex-wrap:wrap;justify-content:flex-start}}
+body{overflow-x:hidden}
+@media (max-width:1100px){.row,.head{grid-template-columns:170px minmax(0,1fr) 90px 380px}.ci{width:32px;height:32px}}
+@media (max-width:900px){
+ .hd{grid-template-columns:minmax(0,1fr);justify-items:center;gap:.6rem;padding:.7rem}
+ .hd>*{max-width:100%}
+ .hr{justify-self:center;width:100%;justify-content:center}
+ .hd nav{justify-content:center;flex-wrap:wrap}
+ .tabs{margin-top:1.2rem}
+ .head{display:none}
+ .row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"rk nm rg" "tr tr tr";height:auto;gap:.3rem .7rem;padding:.4rem .7rem .7rem 0}
+ .rk{grid-area:rk;height:64px;padding-left:.8rem}
+ .rk.b1,.rk.b2,.rk.b3{width:auto;margin-right:-.3rem}
+ .nm{grid-area:nm}
+ .rg{grid-area:rg;height:auto;background:none}
+ .tr{grid-area:tr;padding:.3rem .2rem 0 .8rem;grid-template-columns:repeat(9,minmax(0,1fr))}
+ .ibar{flex-wrap:wrap;justify-content:flex-start;padding-right:0}
+}
+@media (max-width:600px){
+ .shell{padding:.6rem .5rem 2rem}
+ .hd nav>a,.hd nav button{padding:.4rem .55rem;font-size:.92rem;gap:.35rem}
+ .hd nav svg{width:18px;height:18px}
+ .tabs{grid-template-columns:repeat(10,82px);gap:.3rem}
+ .tab{height:62px;font-size:.85rem}
+ .tab svg{width:26px;height:26px}
+ .panel{padding:.9rem .6rem 1.2rem}
+ .rk i{font-size:1.5rem;min-width:2.1rem}
+ .rk img{height:50px}
+ .nm b{font-size:1.15rem}
+ .nm small{font-size:.8rem;flex-wrap:wrap;gap:.25rem}
+ .rg span{min-width:46px;height:38px;font-size:1.05rem}
+ .ci{width:30px;height:30px}.ci svg{width:19px;height:19px}
+ .lb{font-size:.6rem;padding:.12rem .2rem}
+ .cols5{grid-template-columns:repeat(5,200px);scroll-snap-type:x mandatory}.cols5>div{scroll-snap-align:start}
+ .th{height:56px;font-size:1.35rem}
+ .logo{font-size:1.3rem}
+ .mc{padding:1.1rem}
+}
 </style>
 </head>
 <body>
@@ -155,7 +190,7 @@ footer{text-align:center;color:var(--m);font-size:.8rem;padding:2rem 1rem}
 <script type="module">
 /* ====== SETTINGS: edit these ====== */
 const SITE={
-  ip:"play.yourserver.com",
+  ip:"play.voidxmafia.online",
   discord:"https://discord.gg/deDzj5tFTQ",
   home:"https://vvaishnavmc-dev.github.io/voidxmafia/",
   discords:[["Void X Tiers","https://discord.gg/deDzj5tFTQ"],["Void X Mafia","https://discord.gg/eTzTes4mCD"]]
